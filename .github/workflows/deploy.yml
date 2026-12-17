@@ -1,0 +1,36 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Server copy of the engine matches the site's
+        run: cmp engine.js supabase/functions/_shared/engine.js
+      - name: Replays match live play, every hole can be finished
+        run: node tests/engine.test.mjs
+      - name: Score checking
+        run: node tests/submit.test.mjs
+
+  # Deploys the score-checking function. Needs the repository variable
+  # SUPABASE_PROJECT_REF and the secret SUPABASE_ACCESS_TOKEN (see README).
+  function:
+    needs: test
+    if: github.ref == 'refs/heads/main' && vars.SUPABASE_PROJECT_REF != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase functions deploy submit-round --no-verify-jwt --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

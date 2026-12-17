@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch Break Links</title>
+<meta name="claude:search" content="A daily mini golf game: nine new holes every day at midnight, the same course for everyone, dressed for the season. Drag back and let go to putt past windmills, ice, snowdrifts, water, bumpers, teleporters and moving blocks. Office leagues, a global leaderboard, replays and a ghost ball to race. Also called putt putt or crazy golf, with a hide key that shows a dull spreadsheet.">
+<meta name="description" content="Nine new mini golf holes every day. Same course for everyone. Start an office league and see who's best by lunch.">
+<meta name="theme-color" content="#0d3b2e">
+<meta property="og:title" content="Lunch Break Links: daily mini golf">
+<meta property="og:description" content="Nine new holes every day. Same course for everyone. Start an office league and see who's best by lunch.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://beckbockbrader-code.github.io/lunch-break-links/og.png">
+<meta property="og:url" content="https://beckbockbrader-code.github.io/lunch-break-links/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd23f;--ink:#22190c;--muted:#5a4a24;--btn:#ffd23f;--btnInk:#22190c;--btnSh:#b8901a;--panel:#fffbea;--line:#e9dca8;--wood:#3b2416;--wood2:#56351f;--red:#e23d2e;--good:#1d8a3a}
+:root[data-season=winter]{--bg:#0d3b2e;--ink:#f4fbff;--muted:#b9d8cc;--btn:#fff;--btnInk:#0d3b2e;--btnSh:#9fbfb4;--panel:#f4fbff;--line:#d3e4ea}
+:root[data-season=spring]{--bg:#ffb6c9;--ink:#3a1424;--muted:#7a3a52;--btn:#ffe14d;--btnInk:#3a1424;--btnSh:#c9a91a;--panel:#fff5f8;--line:#f3cfdb}
+:root[data-season=fall]{--bg:#e8742a;--ink:#2a1206;--muted:#5b2a0c;--btn:#ffd23f;--btnInk:#2a1206;--btnSh:#b8901a;--panel:#fff4e8;--line:#f0d2b4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+h1{font:400 clamp(30px,6vw,50px)/1.05 Bungee,Impact,sans-serif;margin:0}
+header p{margin:0;max-width:440px;color:var(--muted);font-weight:700}
+.day{font-weight:800;color:var(--muted);margin:2px 0 0}
+.day b{color:var(--ink)}
+.cab{background:var(--wood);border-radius:18px;padding:12px;box-shadow:0 10px 0 #24160c,0 18px 40px rgba(0,0,0,.3);position:relative}
+.bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;color:#f6e7c8;padding:2px 6px 10px;font-weight:800}
+.bar .nm{font-family:Bungee,sans-serif;font-size:20px;color:#ffd23f;margin-right:auto}
+.bar b{color:#fff;font-size:18px}
+.stage{position:relative;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--btn);color:var(--btnInk);cursor:pointer;box-shadow:0 3px 0 var(--btnSh)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btnSh)}
+button:disabled{opacity:.6;cursor:default}
+button.alt{background:var(--wood2);color:#f6e7c8;box-shadow:0 3px 0 #1e120a}
+button.ghostbtn{background:#efe7ff;color:#3b1d8f;box-shadow:0 3px 0 #a593d6}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ctl .hint{margin-left:auto;align-self:center;color:#cdb894;font-size:14px;font-weight:700}
+input{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:#22190c}
+.card{margin-top:24px}
+.card h2{font:400 22px Bungee,sans-serif;margin:0}
+.lbhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.lbhead span{color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%;background:var(--panel);color:#22190c;border-radius:10px;overflow:hidden;font-weight:800;text-align:center}
+#sc{min-width:560px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+tr:last-child td{border-bottom:0}
+td.on{background:#ffd23f;color:#22190c}
+td.u{color:var(--good)}td.o{color:var(--red)}
+#lb td:nth-child(2),#lb th:nth-child(2){text-align:left}
+#lb td:nth-child(3){white-space:nowrap}
+#lb td:last-child{text-align:right;padding-right:10px;width:1%}
+#lb tr.me td{background:#ffd23f}
+#lb button{min-height:36px;padding:0 12px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tabs button{flex:none;background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--muted)}
+.tabs button[aria-selected=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-weight:700}
+.tools code{background:var(--panel);color:#22190c;border-radius:6px;padding:2px 8px;font:800 16px ui-monospace,monospace;letter-spacing:.08em}
+#lgpanel{background:var(--panel);color:#22190c;border-radius:12px;padding:14px;margin-top:12px;display:grid;gap:14px}
+#lgpanel form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#lgpanel label{font-weight:800;width:100%}
+#lgpanel input{flex:1 1 180px}
+#lbmsg{color:var(--muted);font-weight:700;margin:8px 0 0}
+.banner{background:var(--panel);color:#22190c;border-radius:12px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800}
+.banner span{margin-right:auto}
+.over{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,12,4,.78);color:#fff;text-align:center;padding:16px;overflow:auto}
+.over.show{display:grid}
+.over h3{font:400 clamp(26px,5vw,44px)/1.05 Bungee,sans-serif;margin:0 0 8px;color:#ffd23f}
+.over p{margin:0 0 14px;font-weight:700;font-size:17px}
+.over .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#post{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+#post input{width:200px;max-width:100%;border-color:#ffd23f}
+#boss{position:fixed;inset:0;z-index:9;display:none;background:#fff;color:#222;font:13px/1.2 Arial,sans-serif;overflow:auto}
+#boss.show{display:block}
+#boss .tb{background:#f3f3f3;border-bottom:1px solid #ccc;padding:8px 12px;display:flex;gap:16px;align-items:center}
+#boss .tb strong{font-size:15px}
+#boss .fx{border-bottom:1px solid #ccc;padding:6px 12px;color:#555}
+#boss table{min-width:900px;background:#fff;border-radius:0;font-weight:400;text-align:right;color:#222}
+#boss th,#boss td{border:1px solid #e1e1e1;padding:4px 8px;height:22px}
+#boss th{background:#f3f3f3;font-weight:400;color:#555;text-align:center}
+#boss td:first-child,#boss th:first-child{text-align:center;background:#f3f3f3;color:#555;width:40px;padding:4px}
+#boss td:nth-child(2){text-align:left}
+#boss tr.h td{font-weight:700}
+@media(max-width:640px){main{padding:12px 10px 32px}.cab{padding:8px;border-radius:14px}.bar{padding:0 4px 8px;gap:2px 12px}.bar .nm{font-size:17px;width:100%}.ctl .hint{display:none}header p{display:none}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Lunch Break Links</h1>
+    <p class="day"><b id="dayname">Today's course</b> · <span id="countdown">new holes at midnight</span></p>
+  </div>
+  <p>Nine new holes every day at midnight, the same for everyone. Drag back, let go to putt. Press B if someone walks by.</p>
+</header>
+
+<div class="banner" id="invite" hidden><span id="inviteT"></span><button id="inviteYes">Join league</button><button id="inviteNo" class="alt">Not now</button></div>
+<div class="banner" id="newday" hidden><span>Tomorrow's course is ready.</span><button id="newdayBtn">Play it</button></div>
+
+<section class="cab" id="cab" aria-label="Mini golf game">
+  <div class="bar">
+    <span class="nm" id="hname">Hole</span>
+    <span>Hole <b id="hnum">1</b>/9</span>
+    <span>Par <b id="hpar">2</b></span>
+    <span>Strokes <b id="hstr">0</b></span>
+    <span>Total <b id="htot">E</b></span>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="Mini golf course. Drag to aim and set power, release to putt. Keyboard: arrows aim and set power, Space putts."></canvas>
+    <div class="over" id="end">
+      <div>
+        <h3 id="endT">Round complete</h3>
+        <p id="endP"></p>
+        <form id="post" hidden><input id="pname" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name for the leaderboard"><button id="postbtn">Post my score</button></form>
+        <div class="row">
+          <button id="share">Share my score</button>
+          <button id="watchTop" class="alt" hidden>Watch the leader</button>
+          <button id="again" class="alt">Practice round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button id="restart" class="alt" hidden>Restart hole</button>
+    <button id="ghostBtn" class="ghostbtn" hidden>Ghost: on</button>
+    <button id="stopWatch" hidden>Stop watching</button>
+    <button id="snd" class="alt">Sound: off</button>
+    <button id="hide">Hide (B)</button>
+    <button id="install" class="alt" hidden>Install app</button>
+    <span class="hint">Keys: ← → aim · ↑ ↓ power · Space putt</span>
+  </div>
+</section>
+
+<section class="card" id="lbsec" hidden>
+  <div class="lbhead"><h2>Leaderboard</h2><span id="lbsub"></span></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Leaderboards"></div>
+  <div class="tools" id="lgtools"></div>
+  <div id="lb"></div>
+  <p id="lbmsg"></p>
+  <div id="lgpanel" hidden>
+    <form id="mkLeague"><label for="lgName">Start a league for your office, team or friends</label><input id="lgName" maxlength="32" placeholder="League name, like Accounting" autocomplete="off"><button>Create league</button></form>
+    <form id="joinLeague"><label for="lgCode">Or join one with its code</label><input id="lgCode" maxlength="6" placeholder="6-letter code" autocomplete="off" autocapitalize="characters"><button>Join</button></form>
+  </div>
+</section>
+
+<section class="card">
+  <div class="lbhead"><h2>Scorecard</h2></div>
+  <div class="scroll"><table id="sc"></table></div>
+</section>
+</main>
+
+<div id="boss" role="dialog" aria-label="Spreadsheet"></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
